@@ -37,10 +37,11 @@ button{font-family:inherit;cursor:pointer}
 .timebar i{display:block;height:100%;width:100%;background:var(--pine);transition:width .12s linear}
 #stage{text-align:center;padding:8px 0 2px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #parcel{position:relative;width:196px;height:196px;margin:6px auto;cursor:pointer;
-  background:#e9dfc6;border:2px solid #b7a77e;border-radius:10px;overflow:hidden}
-#parcel:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;background:rgba(181,80,42,.55)}
-#parcel:after{content:"";position:absolute;top:50%;left:0;right:0;height:14px;margin-top:-7px;background:rgba(181,80,42,.55)}
-#icon{position:absolute;inset:26px}
+  background:linear-gradient(145deg,#e3c98f,#cfa96a);border:3px solid #7d5a24;border-radius:10px;overflow:hidden;
+  box-shadow:inset 0 0 0 2px rgba(255,248,225,.55),0 10px 24px rgba(60,42,12,.28)}
+#parcel:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;background:rgba(145,52,24,.82);z-index:2}
+#parcel:after{content:"";position:absolute;top:50%;left:0;right:0;height:14px;margin-top:-7px;background:rgba(145,52,24,.82);z-index:2}
+#icon{position:absolute;inset:26px;filter:saturate(1.45) contrast(1.18) drop-shadow(0 2px 1px rgba(12,36,34,.55))}
 #icon svg{width:100%;height:100%}
 #frost{position:absolute;inset:0;width:100%;height:100%}
 .drop{animation:drop .28s cubic-bezier(.2,1.4,.4,1)}

@@ -36,5 +36,5 @@ See `SUBMISSION-DRAFT.md` for the exact steps. This repo is the source + playabl
 the RUN publish itself needs the creator's account login.
 
 Original game by Agung Premana (GitHub: agungvg), Indonesia. No copyrighted characters or art;
-all icons are hand-drawn SVG, the coin logo is generated in-repo. The game is a free local
-simulation — no real parcels, prizes, or purchases inside it.
+all icons are hand-drawn SVG, the coin logo is generated in-repo. Free to play, with no
+purchases inside the game.

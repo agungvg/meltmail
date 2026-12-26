@@ -9,9 +9,8 @@
 - Prize pool $20,000 cash USD via Tipalti; 10 Editor's Choice ($10,000→$400) + $500 Community.
 
 ## Exact steps needing Lyso's tap (in order)
-1. **Register / log in to RUN** (run.world) with his email; claim the 50,000 free jam
-   credits code (event page: "Joining late? We'll email you a 50,000-credit code").
-   No fee. This is the registration tap — not done by agent.
+1. ~~Register + claim credits~~ DONE: Meltmail credits redeemed, 60k
+   (parent context 26 Dec 2026). Deploy is being handled separately.
 2. Install rundot CLI (official): `curl -fsSL https://github.com/series-ai/rundot-cli-releases/releases/latest/download/install.sh | bash`
 3. `rundot login` (his account), then in this repo: `rundot init` to register the game
    (writes game.config.prod.json), `npm run build`, `rundot deploy`.

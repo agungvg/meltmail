@@ -1,1 +1,10 @@
-{"description":"Meltmail — sort snow-sealed parcels before the melt reveals what's inside. RUN Winter Jam (Snow Surprise) entry.","name":"meltmail","private":true,"scripts":{"build":"mkdir -p dist/assets && cp index.html style.css game.js dist/ && cp assets/logo.png dist/assets/ && echo built dist/","test":"node tests/game.test.mjs"},"version":"1.0.0"}
+{
+  "description": "Meltmail \u2014 sort snow-sealed parcels before the melt reveals what's inside. RUN Winter Jam (Snow Surprise) entry.",
+  "name": "meltmail",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p dist/assets && cp index.html style.css game.js dist/ && cp assets/logo.png dist/assets/ && cp assets/thumbnail.jpg dist/ && echo built dist/",
+    "test": "node tests/game.test.mjs"
+  },
+  "version": "1.0.0"
+}

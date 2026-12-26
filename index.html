@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Meltmail — sort it before the snow melts</title>
 <meta name="description" content="A 60-second Snow Surprise sorting game. Parcels arrive buried in snow. Guess the chute before the melt reveals what's inside — earlier guesses pay more. Bury the yeti.">
 <link rel="icon" type="image/png" href="assets/logo.png">
@@ -74,8 +74,8 @@
     <div id="collection2"></div>
   </section>
 
-  <footer>Original game by Agung Premana (agungvg) · Snow Surprise entry draft for RUN Winter Jam ·
-  Simulation is local and free — no real parcels, prizes, or purchases inside the game.</footer>
+  <footer>Original game by Agung Premana (agungvg) · A Snow Surprise entry for the RUN Winter Jam ·
+  Free to play — no purchases inside the game.</footer>
 </main>
 <script src="game.js"></script>
 <script>
@@ -132,16 +132,18 @@ function start(daily){
 function nextParcel(now){
   state.parcel=M.nextParcel(state.rand,state.round++);
   state.meltMs=Math.max(1300,2400-state.round*35); // melt speeds up as route goes on
-  state.meltStart=now; state.lock=false;
+  state.meltStart=now+280; state.lock=true; // brief drop-in before the parcel is active
+  $('note').textContent=state.round<=1?'First parcel incoming…':'Next parcel incoming…'; $('note').className='';
+  $('bonus').textContent='';
   $('icon').innerHTML=ICONS[state.parcel.kind];
   var p=$('parcel'); p.classList.remove('fly-l','fly-r','fly-u','fly-d','buried','shake'); void p.offsetWidth;
   p.classList.add('drop');
 }
-function snowLeft(now){return Math.max(0,1-(now-state.meltStart)/state.meltMs)}
+function snowLeft(now){return Math.min(1,Math.max(0,1-(now-state.meltStart)/state.meltMs))}
 function drawFrost(s){
   var c=$('frost'),x=c.getContext('2d'); x.clearRect(0,0,240,240);
   if(s<=0) return;
-  x.fillStyle='rgba(244,247,244,'+(0.25+0.75*s)+')';
+  x.fillStyle='rgba(238,244,246,'+(0.12+0.68*s)+')';
   // melting edge: cover from top, wavy drip line rises as snow goes
   var edge=240*(1-s);
   x.beginPath(); x.moveTo(0,240); x.lineTo(0,edge);
@@ -155,11 +157,12 @@ function tick(now){
   var dt=(now-lastTs)/1000; lastTs=now;
   state.time-=dt;
   if(state.time<=0){state.time=0; return finish();}
+  if(state.lock&&now>=state.meltStart){state.lock=false;$('note').textContent="What's hiding under the snow?";}
   var s=snowLeft(now); drawFrost(s);
   $('time').textContent=Math.ceil(state.time);
   $('timefill').style.width=(state.time/60*100)+'%';
   $('timefill').style.background=state.time<10?'#b5502a':'#2e6b46';
-  $('bonus').textContent = s>0.02 ? 'Snow bonus now: +'+Math.round(200*s*s)+' pts on a correct sort' : 'Fully melted — safe sort, no bonus';
+  $('bonus').textContent = state.lock ? '' : (s>0.02 ? 'Snow bonus now: +'+Math.round(200*s*s)+' pts on a correct sort' : 'Fully melted — safe sort, no bonus');
   raf=requestAnimationFrame(tick);
 }
 function act(action){
